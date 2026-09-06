@@ -1,0 +1,22 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import databaseConnection from './config/db.js';
+import errorHandler from './middleware/errorHandler.middleware.js';
+import nibssRoutes from './routes/nibss.routes.js'
+import authRoute from './routes/auth.route.js';
+dotenv.config();
+const port = process.env.PORT ?? 3000;
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+databaseConnection()
+
+
+app.use("/api/nibss", nibssRoutes);
+app.use("/api", authRoute);
+app.use(errorHandler);
+
+
+app.listen(port, () => console.log(`Server is running on port ${port}`))
