@@ -15,6 +15,9 @@ app.use(express.json());
 
 databaseConnection()
 
+app.get("/", (req, res) => {
+    res.redirect("/api-docs")
+})
 
 app.use("/api/nibss", nibssRoutes);
 app.use("/api", authRoute);
