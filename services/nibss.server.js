@@ -1,112 +1,95 @@
-// const url = "https://nibssbyphoenix.onrender.com/api/fintech/onboard";
 import axios from 'axios';
 import dotenv from 'dotenv';
-dotenv.config()
 
+dotenv.config();
 
-//onboarding
+const nibssClient = axios.create({
+    baseURL: process.env.NIBSS_BASE_URL || 'https://nibssbyphoenix.onrender.com',
+});
+
 export const onboardFintech = async (data) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/fintech/onboard", data);
+    const response = await nibssClient.post('/api/fintech/onboard', data);
     return response.data;
-}
+};
 
-//login
 export const NIBSS_TOKEN = async () => {
-    try {
-        const response = await axios.post("https://nibssbyphoenix.onrender.com/api/auth/token", { apiKey: process.env.NIBSS_API_KEY, apiSecret: process.env.NIBSS_API_SECRET });
-        console.log(response.data.token)
-        return response.data.token;
-    } catch (err) {
-        console.error(err.message);
-    }
+    const response = await nibssClient.post('/api/auth/token', {
+        apiKey: process.env.NIBSS_API_KEY,
+        apiSecret: process.env.NIBSS_API_SECRET,
+    });
+    return response.data.token;
+};
 
-}
-
-
-
-//create bvn
 export const insertBVN = async (data) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/insertBvn", data);
+    const response = await nibssClient.post('/api/insertBvn', data);
     return response.data;
-}
+};
 
-//create nin
 export const insertNIN = async (data) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/insertNin", data);
+    const response = await nibssClient.post('/api/insertNin', data);
     return response.data;
-}
+};
 
-//verify bvn 
 export const validateBVN = async (data) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/validateBvn", data);
+    const response = await nibssClient.post('/api/validateBvn', data);
     return response.data;
-}
+};
 
-//verify nin 
 export const validateNIN = async (data) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/validateNin", data);
+    const response = await nibssClient.post('/api/validateNin', data);
     return response.data;
-}
-
-//create account
+};
 
 export const createAccount = async (data, token) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/account/create", data, {
+    const response = await nibssClient.post('/api/account/create', data, {
         headers: {
-            Authorization: `Bearer ${token}`
-        }
+            Authorization: `Bearer ${token}`,
+        },
     });
     return response.data;
-}
+};
 
-
-//view account balance
 export const accountBalance = async (accountNumber, token) => {
-    const response = await axios.get(`https://nibssbyphoenix.onrender.com/api/account/balance/${accountNumber}`, {
+    const response = await nibssClient.get(`/api/account/balance/${accountNumber}`, {
         headers: {
-            Authorization: `Bearer ${token}`
-        }
+            Authorization: `Bearer ${token}`,
+        },
     });
     return response.data;
-}
+};
 
-//name enquiry
 export const accountNameEnquiry = async (accountNumber, token) => {
-    const response = await axios.get(`https://nibssbyphoenix.onrender.com/api/account/name-enquiry/${accountNumber}`, {
+    const response = await nibssClient.get(`/api/account/name-enquiry/${accountNumber}`, {
         headers: {
-            Authorization: `Bearer ${token}`
-        }
-    })
+            Authorization: `Bearer ${token}`,
+        },
+    });
     return response.data;
-}
+};
 
-//view all accounts
 export const accounts = async (token) => {
-    const response = await axios.get("https://nibssbyphoenix.onrender.com/api/accounts", {
+    const response = await nibssClient.get('/api/accounts', {
         headers: {
-            Authorization: `Bearer ${token}`
-        }
+            Authorization: `Bearer ${token}`,
+        },
     });
     return response.data;
-}
+};
 
-//make transfer
 export const transfer = async (data, token) => {
-    const response = await axios.post("https://nibssbyphoenix.onrender.com/api/transfer", data, {
+    const response = await nibssClient.post('/api/transfer', data, {
         headers: {
-            Authorization: `Bearer ${token}`
-        }
+            Authorization: `Bearer ${token}`,
+        },
     });
     return response.data;
-}
+};
 
-//transaction check
 export const transaction = async (tnx, token) => {
-    const response = await axios.get(`https://nibssbyphoenix.onrender.com/api/transaction/${tnx}`, {
+    const response = await nibssClient.get(`/api/transaction/${tnx}`, {
         headers: {
-            Authorization: `Bearer ${token}`
-        }
-    })
+            Authorization: `Bearer ${token}`,
+        },
+    });
     return response.data;
-
-}
+};
